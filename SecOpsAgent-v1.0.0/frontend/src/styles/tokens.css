@@ -1,0 +1,82 @@
+:root {
+  --bg: #f4f6f8;
+  --bg-elevated: #ffffff;
+  --bg-panel: #ffffff;
+  --bg-soft: #eef2f6;
+  --bg-chat: #f7f9fb;
+  --ink: #1a2332;
+  --ink-dim: #5b6b7c;
+  --ink-mute: #8b9aab;
+  --line: #e3e8ef;
+  --line-strong: #d0d7e2;
+  --accent: #1f6feb;
+  --accent-hover: #1558c0;
+  --accent-soft: #e8f1ff;
+  --signal: #1a7f4b;
+  --signal-soft: #e6f6ee;
+  --warn: #b54708;
+  --danger: #c62828;
+  --danger-soft: #fdecea;
+  --shadow: 0 1px 2px rgb(26 35 50 / 4%), 0 8px 24px rgb(26 35 50 / 6%);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --font-display: "IBM Plex Sans", "Helvetica Neue", sans-serif;
+  --font-sans: "IBM Plex Sans", "Helvetica Neue", sans-serif;
+  --font-mono: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+  --nav-h: 60px;
+  --gap: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, #dbe8ff 0%, transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, #e8f3ff 0%, transparent 50%),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  border-radius: var(--radius-sm);
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
