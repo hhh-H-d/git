@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from api.routers import agents, mcp, ops, settings, system
+from api.routers import agents, mcp, ops, review, settings, system
 
 
 @asynccontextmanager
@@ -48,6 +48,7 @@ def create_app() -> FastAPI:
     app.include_router(mcp.router, prefix="/api")
     app.include_router(agents.router, prefix="/api")
     app.include_router(ops.router, prefix="/api")
+    app.include_router(review.router, prefix="/api")
     return app
 
 

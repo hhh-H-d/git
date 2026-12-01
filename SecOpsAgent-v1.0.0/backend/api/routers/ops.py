@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import queue
 import threading
 from typing import Any, Iterator
@@ -25,6 +26,8 @@ from db.paths import WORKSPACES_DIR
 from db.store import resolve_artifact_path
 from ops_jobs.findings import parse_markdown_findings
 from ops_jobs.report import build_report_summary
+from review.models import Finding
+from review.service import get_review_service
 
 router = APIRouter(prefix="/ops", tags=["ops"])
 
@@ -40,6 +43,37 @@ def _default_workspace(job_id: str) -> str:
     path = WORKSPACES_DIR / job_id
     path.mkdir(parents=True, exist_ok=True)
     return str(path)
+
+
+def _review_enabled() -> bool:
+    return (os.getenv("SECOPS_REVIEW_ENABLED", "1") or "1").strip() not in {"0", "false", "False"}
+
+
+def _apply_review(findings: dict[str, Any], job_id: str) -> dict[str, Any]:
+    """对扫描发现执行交叉研判，采纳项进入 findings，存疑项归入 excluded_findings。
+
+    返回过滤后的 findings 字典；研判运行结果已由 ReviewService 持久化。
+    """
+    raw = findings.get("findings") or []
+    if not raw or not _review_enabled():
+        return findings
+
+    svc = get_review_service()
+    finding_objs = [Finding.from_dict(f) for f in raw if isinstance(f, dict)]
+    run = svc.review_findings(finding_objs, job_id=job_id)
+
+    accepted = [f.model_dump() for f in svc.accepted_findings(run)]
+    excluded = list(findings.get("excluded_findings") or [])
+    for res in svc.suspicious_findings(run):
+        excluded.append(
+            {
+                **res.scan_conclusion.model_dump(),
+                "excluded_reason": res.reason,
+                "review_evidence": res.review_judgment.evidence,
+            }
+        )
+
+    return {"findings": accepted, "excluded_findings": excluded}
 
 
 def _job_to_summary(job) -> JobSummary:
@@ -130,11 +164,12 @@ def _run_ops_stream(body: OpsRunRequest) -> Iterator[str]:
                 scope_label=body.label,
                 clear_after=True,
             )
-            findings = parse_markdown_findings(result.report)
+            findings = _apply_review(parse_markdown_findings(result.report), job.id)
             summary = build_report_summary(
                 result.report,
                 scope_summary=result.scope_summary,
                 evidence_summary=result.evidence_summary,
+                findings=findings,
             )
             paths = db_store.persist_job_outputs(
                 job.id,

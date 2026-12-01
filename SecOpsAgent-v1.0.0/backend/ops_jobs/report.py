@@ -12,8 +12,9 @@ def build_report_summary(
     *,
     scope_summary: dict[str, Any] | None = None,
     evidence_summary: dict[str, Any] | None = None,
+    findings: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    parsed = parse_markdown_findings(report)
+    parsed = findings if findings is not None else parse_markdown_findings(report)
     by_severity: dict[str, int] = {}
     for item in parsed.get("findings") or []:
         sev = str(item.get("severity", "unknown")).lower()
