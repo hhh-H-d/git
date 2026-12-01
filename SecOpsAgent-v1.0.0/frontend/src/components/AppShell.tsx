@@ -25,7 +25,7 @@ export function AppShell() {
       <header className="topbar">
         <div className="brand">
           <div className="brand-mark">
-            Sec<span>Ops</span>
+            智盾<span>Agent</span>
           </div>
           <div className="brand-sub">四川工商职业技术学院 · 网络安全运营平台</div>
         </div>

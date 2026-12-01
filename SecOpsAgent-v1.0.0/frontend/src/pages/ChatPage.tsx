@@ -559,7 +559,7 @@ export function ChatPage() {
           <div className="chat-messages" ref={listRef}>
             {!messages.length ? (
               <div className="chat-empty">
-                <h2>你好，我是 {current?.name || "SecOps Agent"}</h2>
+                <h2>你好，我是 {current?.name || "智盾Agent"}</h2>
                 <p>{emptyGreeting}</p>
                 <div className="chat-prompts">
                   {emptyPrompts.map((p) => (
