@@ -1,4 +1,4 @@
-"""Agent 服务层：加载、编译与运行。"""
+﻿"""Agent 服务层：加载、编译与运行。"""
 
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ def last_ai_text(result: dict[str, Any]) -> str:
 
 
 class AgentService:
-    """SecOpsAgent 服务（Markdown Agent + create_agent + subagents-as-tools）。"""
+    """智盾Agent 服务（Markdown Agent + create_agent + subagents-as-tools）。"""
 
     def __init__(self, llm_service: LLMService | None = None):
         self.llm = llm_service or LLMService()

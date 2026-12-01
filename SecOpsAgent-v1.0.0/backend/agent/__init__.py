@@ -1,4 +1,4 @@
-"""SecOpsAgent — Markdown 声明式多 Agent 网络安全运营。"""
+﻿"""智盾Agent — Markdown 声明式多 Agent 网络安全运营。"""
 
 from __future__ import annotations
 

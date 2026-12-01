@@ -1,7 +1,7 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 set -euo pipefail
 
-# SecOpsAgent 部署 / 安装
+# 智盾Agent 部署 / 安装
 #
 # 架构保持不变：后端 API :8000，前端 Vite :5173（Vite 代理 /api → 8000）。
 # 不包含 Nginx，也不由后端托管前端静态资源。
@@ -21,7 +21,7 @@ ACTION=""
 
 usage() {
     cat <<EOF
-SecOpsAgent 部署脚本（后端 :8000 + 前端 :5173）
+智盾Agent 部署脚本（后端 :8000 + 前端 :5173）
 
 用法:
   ./scripts/deploy.sh <命令>

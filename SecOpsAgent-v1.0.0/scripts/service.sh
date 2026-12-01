@@ -1,7 +1,7 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 set -euo pipefail
 
-# SecOpsAgent 开发服务：后端 :8000 + 前端 Vite :5173
+# 智盾Agent 开发服务：后端 :8000 + 前端 Vite :5173
 #
 # 用法:
 #   ./scripts/service.sh start|stop|restart|status|logs [backend|frontend|all]
@@ -25,7 +25,7 @@ TARGET="all"
 
 usage() {
     cat <<EOF
-SecOpsAgent 开发服务（后端 :8000 + 前端 :5173）
+智盾Agent 开发服务（后端 :8000 + 前端 :5173）
 
 用法:
   ./scripts/service.sh {start|stop|restart|status|logs} [backend|frontend|all]

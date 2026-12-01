@@ -1,4 +1,4 @@
-name=SecOpsAgent
+﻿name=智盾Agent
 version=1.0.0
 built_at=2026-09-09T02:33:57Z
 includes_fscan=yes

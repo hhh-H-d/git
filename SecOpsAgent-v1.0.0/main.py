@@ -1,4 +1,4 @@
-"""SecOpsAgent API 入口。
+﻿"""智盾Agent API 入口。
 
 开发 / 部署（后端 :8000，前端另开 Vite :5173）:
     ./scripts/deploy.sh all

@@ -1,5 +1,5 @@
-#!/usr/bin/env bash
-# 打包 SecOpsAgent 源码发布包到 release/
+﻿#!/usr/bin/env bash
+# 打包 智盾Agent 源码发布包到 release/
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -8,7 +8,7 @@ source "${SCRIPT_DIR}/_common.sh"
 
 ROOT="${SECOPS_PROJECT_DIR}"
 VERSION="$(tr -d '[:space:]' <"${ROOT}/VERSION")"
-NAME="SecOpsAgent-v${VERSION}"
+NAME="智盾Agent-v${VERSION}"
 OUT_DIR="${ROOT}/release"
 STAGE="${OUT_DIR}/.stage/${NAME}"
 ZIP="${OUT_DIR}/${NAME}.zip"
@@ -61,7 +61,7 @@ printf '%s\n' '# 运行时数据目录（发布包内为空）' >"${STAGE}/data/
 
 # 写入发布元数据
 {
-  echo "name=SecOpsAgent"
+  echo "name=智盾Agent"
   echo "version=${VERSION}"
   echo "built_at=$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
   echo "includes_fscan=yes"

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """工具 smoke test（无需 LLM）。"""
 
 from __future__ import annotations
@@ -63,7 +63,7 @@ def test_skills() -> None:
 
 
 def main() -> int:
-    print("SecOpsAgent smoke test\n")
+    print("智盾Agent smoke test\n")
     test_quake_syntax_help()
     test_scope_tools()
     test_evidence_tools()

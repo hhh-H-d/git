@@ -1,5 +1,5 @@
-#!/usr/bin/env python3
-"""SecOpsAgent CLI 入口。"""
+﻿#!/usr/bin/env python3
+"""智盾Agent CLI 入口。"""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ migrate_env_to_database()
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="SecOpsAgent 网络安全运营 Agent")
+    parser = argparse.ArgumentParser(description="智盾Agent 网络安全运营 Agent")
     parser.add_argument("request", help="运营任务描述，如：对 example.com 做资产测绘与漏洞扫描")
     parser.add_argument(
         "--workspace",
@@ -39,7 +39,7 @@ def main() -> int:
     from agent.service import run_ops_structured
     from ops_jobs.report import build_report_summary, persist_ops_report
 
-    print(f"[SecOpsAgent] 启动运营任务: {args.request}")
+    print(f"[智盾Agent] 启动运营任务: {args.request}")
     result = run_ops_structured(
         args.workspace,
         args.request,

@@ -1,4 +1,4 @@
-# SecOpsAgent 部署说明
+﻿# 智盾Agent 部署说明
 
 开发与本机部署均为：**后端 API `:8000` + 前端 Vite `:5173`**。  
 前端通过 Vite 代理将 `/api` 转发到 `127.0.0.1:8000`。不使用 Nginx，也不由后端托管前端静态资源。
@@ -249,8 +249,8 @@ export SECOPS_FRONTEND_PORT=5174
 ```bash
 ./scripts/package_release.sh
 # 产出：
-#   release/SecOpsAgent-vX.Y.Z.zip
-#   release/SecOpsAgent-vX.Y.Z.sha256
+#   release/智盾Agent-vX.Y.Z.zip
+#   release/智盾Agent-vX.Y.Z.sha256
 ```
 
 源码包不含运行时依赖与 `bin/fscan` 二进制；解压后按本文第 3 节安装。

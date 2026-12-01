@@ -1,4 +1,4 @@
-"""FastAPI 应用入口。"""
+﻿"""FastAPI 应用入口。"""
 
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ async def lifespan(app: FastAPI):
 
 def create_app() -> FastAPI:
     app = FastAPI(
-        title="SecOpsAgent",
+        title="智盾Agent",
         description="网络安全运营 Agent API",
         version="0.1.0",
         lifespan=lifespan,

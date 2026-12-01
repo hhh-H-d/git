@@ -1,4 +1,4 @@
-# SecOpsAgent — Markdown agents + LangChain
+﻿# 智盾Agent — Markdown agents + LangChain
 langchain>=1.0.0
 langchain-openai>=0.3.0
 litellm>=1.40.0

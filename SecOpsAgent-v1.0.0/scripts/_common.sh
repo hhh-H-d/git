@@ -1,5 +1,5 @@
-#!/usr/bin/env bash
-# SecOpsAgent 脚本公共函数（仅 source，勿直接执行）
+﻿#!/usr/bin/env bash
+# 智盾Agent 脚本公共函数（仅 source，勿直接执行）
 
 if [[ -n "${SECOPS_COMMON_LOADED:-}" ]]; then
     return 0 2>/dev/null || exit 0

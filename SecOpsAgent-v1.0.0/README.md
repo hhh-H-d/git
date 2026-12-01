@@ -1,4 +1,4 @@
-# SecOpsAgent
+﻿# 智盾Agent
 
 面向授权场景的**网络安全运营 Agent**：Markdown 声明式智能体 + FastAPI + SQLite + 浅色对话前端。编排资产侦查与漏洞扫描，产出运营报告。
 
@@ -105,8 +105,8 @@ cd frontend && npm install && npm run dev
 
 ```bash
 ./scripts/package_release.sh
-# → release/SecOpsAgent-vX.Y.Z.zip
-# → release/SecOpsAgent-vX.Y.Z.sha256
+# → release/智盾Agent-vX.Y.Z.zip
+# → release/智盾Agent-vX.Y.Z.sha256
 ```
 
 包内**含** `bin/fscan`；**不含** `.venv`、`node_modules`、数据库，以及 `docs/学生作品/`、`docs/产品介绍/`。安装步骤见 `docs/deploy.md`。
